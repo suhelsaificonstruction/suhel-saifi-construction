@@ -2,8 +2,10 @@
 <style>
 body{margin:0;background:radial-gradient(circle at top,#2a2110,#050505 65%);color:#e8c766;font-family:Arial;text-align:center;padding:24px 14px;overflow-x:hidden;min-height:100vh}
 h2{letter-spacing:1px}
-.scene{width:min(94vw,680px);aspect-ratio:1.75;margin:28px auto;perspective:1400px;touch-action:none;cursor:grab}
-.card3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;transform:rotateX(6deg) rotateY(-18deg)}
+.scene{width:min(94vw,680px);aspect-ratio:1.75;margin:28px auto;perspective:1400px;touch-action:none;cursor:grab;animation:flyIn 2.2s cubic-bezier(.16,1.2,.3,1) both;will-change:transform,opacity}
+@keyframes flyIn{0%{opacity:0;transform:translate(-120vw,-70vh) rotate(-38deg) scale(.25)}35%{opacity:1;transform:translate(18vw,10vh) rotate(16deg) scale(1.08)}55%{transform:translate(-7vw,-5vh) rotate(-9deg) scale(1.03)}72%{transform:translate(3vw,2.5vh) rotate(4deg) scale(1.01)}86%{transform:translate(-1.2vw,-1vh) rotate(-1.5deg) scale(1)}100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}}
+.card3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;transform:rotateX(6deg) rotateY(-18deg);animation:spinIn 2.2s cubic-bezier(.16,1.1,.3,1) both}
+@keyframes spinIn{0%{transform:rotateX(55deg) rotateY(-720deg)}55%{transform:rotateX(-14deg) rotateY(55deg)}78%{transform:rotateX(11deg) rotateY(-32deg)}100%{transform:rotateX(6deg) rotateY(-18deg)}}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(2px);border-radius:18px;box-shadow:0 24px 70px rgba(201,162,39,.45)}
 .face img{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .back{transform:rotateY(180deg) translateZ(2px)}
