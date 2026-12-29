@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suhel Saifi Construction - Visiting Card</title>
+<style>
+body{margin:0;background:radial-gradient(circle at top,#2a2110,#050505 65%);color:#e8c766;font-family:Arial;text-align:center;padding:24px 14px;overflow-x:hidden;min-height:100vh}
+h2{letter-spacing:1px}
+.scene{width:min(94vw,680px);aspect-ratio:1.75;margin:28px auto;perspective:1400px;touch-action:none;cursor:grab}
+.card3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;transform:rotateX(6deg) rotateY(-18deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg) translateZ(2px);border-radius:18px;box-shadow:0 24px 70px rgba(201,162,39,.45)}
+.face img{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{transform:rotateY(180deg) translateZ(2px)}
+@keyframes intro{from{opacity:0;transform:rotateY(-70deg) translateY(50px) scale(.9)}to{opacity:1;transform:rotateY(-18deg) rotateX(6deg)}}
+.hint{color:#fff;opacity:.85}
+a{display:inline-block;background:linear-gradient(135deg,#f3d27a,#b8860b);color:#000;padding:14px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:8px 5px;box-shadow:0 8px 24px rgba(201,162,39,.4)}
+.sparkle{position:fixed;width:6px;height:6px;background:#f3d27a;border-radius:50%;opacity:.8;animation:rise 4s linear infinite;pointer-events:none}
+@keyframes rise{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+</style></head><body>
+<h2>Suhel Saifi Construction</h2>
+<div class="scene" id="scene"><div class="card3d" id="card">
+<div class="face"><img src="card-front.webp"></div>
+<div class="face back"><img src="card-back.webp"></div>
+</div></div>
+<p class="hint">Card ko finger se ghumao — aage peeche dekho</p>
+<a href="tel:+917017716465">Call Now</a><a href="https://wa.me/917017716465">WhatsApp</a><a href="https://suhelsaificonstruction.netlify.app">Website</a><a href="contact.vcf" download>Save Contact</a>
+<script>
+let rx=6,ry=-18,drag=false,sx=0,sy=0;const c=document.getElementById('card'),s=document.getElementById('scene');
+function show(){c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;let n=((ry%360)+360)%360;let front=n<90||n>270;c.children[0].style.opacity=front?1:0;c.children[1].style.opacity=front?0:1}show();
+s.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;c.style.animation='none';s.setPointerCapture(e.pointerId)});
+s.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-sx)*.45;rx-=(e.clientY-sy)*.3;rx=Math.max(-45,Math.min(45,rx));sx=e.clientX;sy=e.clientY;show()});
+s.addEventListener('pointerup',()=>drag=false);
+for(let i=0;i<24;i++){let d=document.createElement('div');d.className='sparkle';d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*4+'s';document.body.appendChild(d)}
+</script></body></html>
